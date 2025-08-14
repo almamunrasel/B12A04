@@ -1,0 +1,149 @@
+function totalFine( fare ) {
+           let result;
+           if(typeof fare==="number" && fare>0){
+
+
+             let sircharge=(20/100)*fare;
+             result=fare+sircharge+30;
+            }
+
+            else{
+              result="Invalid";
+            }
+          
+          return result;
+         
+}
+
+// let result = totalFine("Gorib tai ticket katinai");
+// console.log(result);
+
+function  onlyCharacter( str ) {
+          // You have to write your code here
+
+          let result="";
+
+          if(typeof str==="string"){
+
+            for(let i=0;i<str.length;i++){
+              if(str[i]===' ' || str[i]==='\t' || str[i]==='\n') continue;
+              else{
+
+                result+=str[i].toUpperCase();
+              }
+            }
+          }
+
+          else{
+            result="Invalid";
+          }
+          return result;
+}
+
+// let ans=onlyCharacter(true);
+
+// console.log(ans);
+
+function  bestTeam( player1, player2 ) {
+          // You have to write your code here
+
+    let result='';
+
+    if(typeof player1!== "object"|| typeof player2!=="object" ||  Array.isArray(player1) ||  Array.isArray(player2) || player1===null || player2===null ){
+      return "Invalid"
+
+    }
+    else{
+        let firstRate = player1.foul + player1.cardY + player1.cardR;
+            let secondRate= player2.foul + player2.cardY + player2.cardR;
+        if(firstRate>secondRate) {
+          result=player2.name;
+        }
+        else if(firstRate<secondRate){
+          result=player1.name;
+        }
+        else{
+          result="Tie";
+        }
+
+        return result;
+}
+  
+}
+
+
+// let ans2= bestTeam(
+//   { name: "Germany", foul: 10, cardY: 1, cardR: 1 },"France"
+
+// )
+
+//   console.log(ans2);
+
+function  isSame(arr1 , arr2 ) {
+          // You have to write your code here
+
+
+          if(Array.isArray(arr1) && Array.isArray(arr2)){
+
+            if(arr1.length!== arr2.length){
+              return false;
+            }
+            else{
+              for(let i=0;i<arr1.length;i++){
+                if(arr1[i]!==arr2[i]) return false;
+                
+              }
+              return true;
+            }
+
+          }
+
+          else{
+            return 'Invalid';
+          }
+}
+
+// let ans3=isSame({data: [2 , 5 , 6] } , [2 , 5 , 6]);
+// console.log(ans3);
+
+function  resultReport( marks ) {
+
+  if(!Array.isArray(marks)){
+    return 'Invalid';
+  }
+
+
+  if(marks.length===0){
+      return {finalScore: 0,pass: 0, fail: 0};
+    }
+
+    let pass=0;
+    let fail=0;
+    let avgscore=0;
+    let tscore=0;
+    for(mark of marks){
+       tscore+=mark;
+       if(mark>=40) pass++;
+       else{
+         fail++;
+
+       }
+    }
+    avgscore= Math.round(tscore/marks.length);
+
+    return {
+      finalScore:avgscore,
+      pass:pass,
+      fail:fail
+    };
+}
+
+// const ans4 = resultReport(100);
+// console.log(ans4);
+
+
+
+
+
+
+
